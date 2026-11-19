@@ -1,5 +1,6 @@
 package runtime.Player.api;
 
+import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -29,7 +30,7 @@ public class PlayerResource {
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response createPlayer(CreatePlayerRequest request) {
+    public Response createPlayer(@Valid CreatePlayerRequest request) {
         CreatePlayerCommand command = new CreatePlayerCommand(request.pseudonym(), request.email(), request.password());
         PlayerOutput output = createPlayerUseCase.execute(command);
         PlayerResponse response = playerResponseMapper.toResponse(output);

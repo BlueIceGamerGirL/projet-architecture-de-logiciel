@@ -1,5 +1,7 @@
 package runtime.Player.api.dto;
 
-public record CreatePlayerRequest(String pseudonym, String email, String password) {
+import jakarta.validation.constraints.NotNull;
+
+public record CreatePlayerRequest(@NotNull String pseudonym, @NotNull String email, @NotNull String password) {
 
 }
