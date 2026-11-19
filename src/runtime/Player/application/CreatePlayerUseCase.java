@@ -39,6 +39,6 @@ public class CreatePlayerUseCase {
         Player newPlayer = new Player(newPlayerId, pseudonym, email, hashedPassword);
         playerRepository.save(newPlayer);
 
-        return null; //finir ça
+        return new PlayerOutput(newPlayerId.toString(), pseudonym.value(), email.value());
     }
 }
