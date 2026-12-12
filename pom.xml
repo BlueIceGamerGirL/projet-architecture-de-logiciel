@@ -45,6 +45,13 @@
             <artifactId>jersey-bean-validation</artifactId>
         </dependency>
 
+        <!-- Hachage des mots de passe (Argon2) -->
+        <dependency>
+            <groupId>com.password4j</groupId>
+            <artifactId>password4j</artifactId>
+            <version>1.8.4</version>
+        </dependency>
+
         <!-- Tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
