@@ -26,7 +26,6 @@
     </dependencyManagement>
 
     <dependencies>
-        <!-- HTTP server + REST (only used by the api/ and config/ layers) -->
         <dependency>
             <groupId>org.glassfish.jersey.containers</groupId>
             <artifactId>jersey-container-grizzly2-http</artifactId>
@@ -39,20 +38,17 @@
             <groupId>org.glassfish.jersey.media</groupId>
             <artifactId>jersey-media-json-binding</artifactId>
         </dependency>
-        <!-- Validation du schéma des requêtes (@NotNull, @Valid) : Jakarta Bean Validation -->
         <dependency>
             <groupId>org.glassfish.jersey.ext</groupId>
             <artifactId>jersey-bean-validation</artifactId>
         </dependency>
 
-        <!-- Hachage des mots de passe (Argon2) -->
         <dependency>
             <groupId>com.password4j</groupId>
             <artifactId>password4j</artifactId>
             <version>1.8.4</version>
         </dependency>
 
-        <!-- Tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -85,13 +81,8 @@
     </dependencies>
 
     <build>
-        <!--
-            On FIXE la version de chaque plugin Maven utilisé par le cycle de vie
-            (clean, compile, test, package, install).
-            Sans ça, Maven prend les versions par défaut de SA propre installation : le build
-            dépend alors de la machine (IntelliJ, poste de l'étudiant, CI...) et certaines
-            anciennes versions affichent des avertissements. Versions fixées = build reproductible.
-        -->
+        <sourceDirectory>src</sourceDirectory>
+
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -127,15 +118,14 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
+                <configuration>
+                    <excludes>
+                        <exclude>test/**</exclude>
+                        <exclude>e2e/**</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
 
-            <!--
-                TESTS : deux dossiers séparés, deux commandes.
-                  src/test/  -> tests UNITAIRES : rapides, sans serveur.     mvn test
-                  src/e2e/   -> tests E2E : démarrent l'API, passent par HTTP. mvn verify
-                build-helper déclare src/e2e/ comme dossier de tests (IntelliJ le reconnaît
-                après un rechargement Maven) ; Surefire lance les unitaires, Failsafe les E2E.
-            -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -169,6 +159,7 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -179,6 +170,7 @@
                     </excludes>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
@@ -197,12 +189,13 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.1</version>
                 <configuration>
-                    <mainClass>restalo.Main</mainClass>
+                    <mainClass>Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>
