@@ -9,11 +9,9 @@ import runtime.Player.application.CreatePlayerUseCase;
 import runtime.Player.application.port.PasswordHasher;
 import runtime.Player.application.port.PlayerRepository;
 import runtime.Player.infrastructure.Argon2PasswordHasher;
-import runtime.Player.infrastructure.InMemoryPlayerRepository;
 
 public class PlayerInstaller {
-    public void install(ResourceConfig resourceConfig) {
-        PlayerRepository playerRepository = new InMemoryPlayerRepository();
+        public void install(ResourceConfig resourceConfig, PlayerRepository playerRepository) {
         PasswordHasher passwordHasher = new Argon2PasswordHasher();
         CreatePlayerUseCase createPlayerUseCase = new CreatePlayerUseCase(playerRepository, passwordHasher);
         PlayerResource playerResource = new PlayerResource(new PlayerResponseMapper(), createPlayerUseCase);
